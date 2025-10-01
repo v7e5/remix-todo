@@ -1,0 +1,20 @@
+{
+  "private": true,
+  "sideEffects": false,
+  "type": "module",
+  "scripts": {
+    "build": "react-router build > build.log 2>&1",
+    "dev": "react-router dev --port 3030"
+  },
+  "dependencies": {
+    "@react-router/node": "^7.9.3",
+    "isbot": "^5.1.31",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1",
+    "react-router": "^7.9.3"
+  },
+  "devDependencies": {
+    "@react-router/dev": "^7.9.3",
+    "vite": "^7.1.7"
+  }
+}
