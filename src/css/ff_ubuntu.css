@@ -1,0 +1,53 @@
+:root {
+  --font-family: Ubuntu
+}
+
+@font-face {
+  font-family: Ubuntu;
+  font-style: normal;
+  font-weight: 300;
+  font-display: block;
+  src: url(./font/ubuntu/e8c07df6-Ubuntu-L_W.woff2) format("woff2"),url(./font/ubuntu/8619add2-Ubuntu-L_W.woff) format("woff")
+}
+@font-face {
+  font-family: Ubuntu;
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url(./font/ubuntu/fff37993-Ubuntu-R_W.woff2) format("woff2"),url(./font/ubuntu/7af50859-Ubuntu-R_W.woff) format("woff")
+}
+@font-face {
+  font-family: Ubuntu;
+  font-style: italic;
+  font-weight: 300;
+  font-display: block;
+  src: url(./font/ubuntu/f8097dea-Ubuntu-LI_W.woff2) format("woff2"),url(./font/ubuntu/8be89d02-Ubuntu-LI_W.woff) format("woff")
+}
+@font-face {
+  font-family: Ubuntu;
+  font-style: italic;
+  font-weight: 400;
+  font-display: block;
+  src: url(./font/ubuntu/fca66073-ubuntu-ri-webfont.woff2) format("woff2"),url(./font/ubuntu/f0898c72-ubuntu-ri-webfont.woff) format("woff")
+}
+@font-face {
+  font-family: Ubuntu;
+  font-style: normal;
+  font-weight: 100;
+  font-display: block;
+  src: url(./font/ubuntu/7f100985-Ubuntu-Th_W.woff2) format("woff2"),url(./font/ubuntu/502cc3a1-Ubuntu-Th_W.woff) format("woff")
+}
+@font-face {
+  font-family: Ubuntu Mono;
+  font-style: normal;
+  font-weight: 300;
+  font-display: block;
+  src: url(./font/ubuntu/fdd692b9-UbuntuMono-R_W.woff2) format("woff2"),url(./font/ubuntu/85edb898-UbuntuMono-R_W.woff) format("woff")
+}
+@font-face {
+  font-family: Ubuntu Mono;
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url(./font/ubuntu/dd4acb63-UbuntuMono-B.woff2) format("woff2"),url(./font/ubuntu/e8e36b19-UbuntuMono-B.woff) format("woff")
+}

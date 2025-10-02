@@ -1,12 +1,18 @@
+import '~/css/base.css'
 import {memo} from 'react'
 import {Outlet} from 'react-router'
+import Nav from '~/nav'
+import Top from '~/top'
 
 const Z = memo(() => {
   return (
-    <div style={{border: '3px dashed black', padding: '1em'}}>
-      <h3>page layout</h3>
-      <Outlet/>
-    </div>
+    <>
+      <Top/>
+      <main>
+        <Nav/>
+        <Outlet/>
+      </main>
+    </>
   )
 })
 

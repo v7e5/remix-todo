@@ -2,9 +2,29 @@ import {memo} from 'react'
 
 const Z = memo(() => {
   return (
-    <div style={{border: '3px dashed black', padding: '1em'}}>
-      <h4>root _index</h4>
-    </div>
+    <section>
+      <div data-tag='Unauthenticated routes'>
+        <nav>
+          <a>hailstone</a>
+          <a>env</a>
+          <a>now</a>
+          <a>ecco</a>
+          <a>cg</a>
+          <a>img</a>
+          <a>pdf</a>
+          <a>login</a>
+        </nav>
+      </div>
+
+      <div data-tag='Authenticated routes'>
+        <nav>
+          <a>todos</a>
+          <a>categories</a>
+          <a>users</a>
+          <a>logout</a>
+        </nav>
+      </div>
+    </section>
   )
 })
 

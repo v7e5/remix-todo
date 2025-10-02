@@ -24,10 +24,7 @@ const Layout = memo(({children}) => {
         <Links/>
       </head>
       <body>
-        <div style={{border: '3px dashed black', padding: '1em'}}>
-          <h1>root layout</h1>
-          {children}
-        </div>
+        {children}
         <Scripts/>
       </body>
     </html>
@@ -35,12 +32,7 @@ const Layout = memo(({children}) => {
 })
 
 const Z = memo(() => {
-  return (
-    <div style={{border: '3px dashed black', padding: '1em'}}>
-      <h2>default z</h2>
-      <Outlet/>
-    </div>
-  )
+  return <Outlet/>
 })
 
 const ErrorBoundary = memo(() => {
