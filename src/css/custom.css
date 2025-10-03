@@ -1,34 +1,35 @@
-nav:not(.header_nav) {
-  display: flex;
-  flex-flow: row wrap;
-  max-width: fit-content;
-  gap: 0.5em;
-}
-
-nav:not(.header_nav) > a {
-  background-color: var(--indigo-cool-10v);
-  color: blue;
-  text-decoration: underline;
-  padding: 0 0.5em 0 0.5em;
-}
-
-div {
-  position: relative;
-}
-
-div[data-tag] {
-  background-color:white;
-  border: 3px dashed black;
-  padding: 1em;
-  position: relative;
-}
-
-div[data-tag]::before {
-  content: attr(data-tag);
-  background-color: var(--yellow-20v);
+pre {
+  background-color: #ffffff;
   color: #000000;
+  padding: 3px;
+  max-height: 70vh;
+  overflow-y: scroll;
+  position: relative;
+}
+pre::before {
   position: absolute;
-  top: -14px;
-  left: -11px;
-  padding: 0 3px 0 3px;
+  top: 0;
+  right: 0;
+  padding: 3px;
+  background-color: var(--gray-10);
+  color: #000000;
+}
+@media (prefers-color-scheme:dark) {
+  pre {
+    background-color: var(--gray-80);
+    color: var(--mint-cool-10v);
+  }
+  pre::before {
+    background-color: var(--gray-20);
+    color: #000000;
+  }
+
+}
+
+pre[data-state='submitting'] {
+  background-color: var(--gold-10v);
+}
+
+pre[data-state='loading'] {
+  background-color: var(--green-10v);
 }
