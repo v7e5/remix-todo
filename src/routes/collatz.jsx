@@ -16,8 +16,6 @@ const Z = memo(() => {
   const actionData = useActionData()
   const nav = useNavigation()
 
-  console.log(nav, actionData)
-
   return (
     <>
       <h1>collatz / hailstone / 3n + 1 sequence</h1>

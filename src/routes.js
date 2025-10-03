@@ -14,6 +14,10 @@ const routes = [
         file: 'routes/collatz.jsx',
         path: '/collatz'
       },
+      {
+        file: 'routes/env.jsx',
+        path: '/env'
+      }
     ]
   }
 ]
