@@ -21,6 +21,10 @@ const routes = [
       {
         file: 'routes/now.jsx',
         path: '/now'
+      },
+      {
+        file: 'routes/ecco.jsx',
+        path: '/ecco'
       }
     ]
   }
