@@ -17,6 +17,10 @@ const routes = [
       {
         file: 'routes/env.jsx',
         path: '/env'
+      },
+      {
+        file: 'routes/now.jsx',
+        path: '/now'
       }
     ]
   }

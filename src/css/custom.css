@@ -26,20 +26,10 @@ pre::before {
 
 }
 
-[data-state='submitting'] {
+pre[data-state='submitting'] {
   background-color: var(--gold-10v);
 }
 
-[data-state='loading'] {
+pre[data-state='loading'] {
   background-color: var(--green-10v);
-}
-
-fieldset[data-state=submitting]::before, fieldset[data-state=loading]::before {
-  content: '';
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  top: 0;
-  left: 0;
-  background-color: rgba(201,201,201,0.5);
 }
