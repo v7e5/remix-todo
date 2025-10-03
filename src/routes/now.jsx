@@ -22,14 +22,7 @@ const Z = memo(() => {
         disabled={state[nav.state]}
         style={{'--c': 0}}
         method='POST'
-        action='./'>
-        <input
-          type='hidden'
-          name='_ty'
-          value={JSON.stringify({
-            n: 'd'
-          })}
-        />
+        action='.'>
         <fieldset data-state={nav.state} data-error={actionData?.error}>
           <button type='submit'>get times NOW</button>
         </fieldset>

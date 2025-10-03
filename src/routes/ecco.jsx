@@ -24,7 +24,7 @@ const Z = memo(() => {
           style={{'--c': 0}}
           disabled={state[nav.state]}
           method='POST'
-          action='./'>
+          action='.'>
           <input
             name='hidden'
             type='hidden'
