@@ -24,7 +24,6 @@ const Z = memo(() => {
           <Link to='/categories'>categories</Link>
           <Link to='/users'>users</Link>
           <Link to='/profile'>profile</Link>
-          <Link to='/logout'>logout</Link>
         </nav>
       </div>
     </section>

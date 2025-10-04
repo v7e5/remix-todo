@@ -8,7 +8,10 @@ import {
   useRouteError
 } from 'react-router'
 
-const loader = ({request}) => null
+import {is_auth, post} from '~/util/util.server'
+
+const loader = ({request}) =>
+  is_auth(request) ? post(request, 'user/profile') : null
 
 const Layout = memo(({children}) => {
   return (

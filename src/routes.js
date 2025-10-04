@@ -37,6 +37,23 @@ const routes = [
       {
         file: 'routes/pdf.jsx',
         path: '/pdf'
+      },
+      {
+        file: 'routes/login.jsx',
+        path: '/login'
+      },
+      {
+        file: 'routes/logout.jsx',
+        path: '/logout'
+      },
+      {
+        file: 'routes/auth.jsx',
+        children: [
+          {
+            file: 'routes/profile.jsx',
+            path: '/profile'
+          }
+        ]
       }
     ]
   }
