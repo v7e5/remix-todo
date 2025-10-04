@@ -29,6 +29,14 @@ const routes = [
       {
         file: 'routes/cg.jsx',
         path: '/cg'
+      },
+      {
+        file: 'routes/img.jsx',
+        path: '/img'
+      },
+      {
+        file: 'routes/pdf.jsx',
+        path: '/pdf'
       }
     ]
   }

@@ -10,7 +10,7 @@ const Z = memo(() => {
       <Link to='/'>~/</Link>
       {user !== undefined ? (
         <>
-          <Link to='/profile'>{user.name}</Link>
+          <Link to='/profile'>&#128100; {user.name}</Link>
           <Form method='POST' action='/logout'>
             <button type='submit'>logout</button>
           </Form>

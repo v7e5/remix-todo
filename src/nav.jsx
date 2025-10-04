@@ -65,6 +65,9 @@ const Z = memo(() => {
               <li>
                 <NavLink to='/users'>users</NavLink>
               </li>
+              <li>
+                <NavLink to='/profile'>profile</NavLink>
+              </li>
             </ul>
           </li>
         </ul>

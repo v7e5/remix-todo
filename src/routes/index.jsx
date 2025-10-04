@@ -7,7 +7,7 @@ const Z = memo(() => {
       <div data-tag='Unauthenticated routes'>
         <nav>
           <Link to='/ks'>kitchen sink</Link>
-          <Link to='/collatz'>collatz / hailstone / 3n + 1 sequence</Link>
+          <Link to='/collatz'>collatz / hailstone / 3n + 1</Link>
           <Link to='/env'>env</Link>
           <Link to='/now'>now</Link>
           <Link to='/ecco'>echo</Link>
@@ -23,6 +23,7 @@ const Z = memo(() => {
           <Link to='/todos'>todos</Link>
           <Link to='/categories'>categories</Link>
           <Link to='/users'>users</Link>
+          <Link to='/profile'>profile</Link>
           <Link to='/logout'>logout</Link>
         </nav>
       </div>
