@@ -30,10 +30,10 @@ const Z = memo(() => {
   return (
     <section>
       <Form
-        disabled={state[nav.state]}
-        style={{'--c': 0}}
         method='POST'
-        action='.'>
+        action={'.' + loc.search}
+        disabled={state[nav.state]}
+        style={{'--c': 0}}>
         <fieldset data-state={nav.state} data-error={actionData?.error}>
           <legend>login</legend>
           <label>

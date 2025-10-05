@@ -52,6 +52,38 @@ const routes = [
           {
             file: 'routes/profile.jsx',
             path: '/profile'
+          },
+          {
+            file: 'routes/category/route.jsx',
+            path: '/category',
+            children: [
+              {
+                file: 'routes/category/index.jsx',
+                index: true
+              },
+              {
+                file: 'routes/category/add.jsx',
+                path: '/category/add'
+              },
+              {
+                file: 'routes/category/edit.jsx',
+                path: '/category/edit/:id'
+              },
+              {
+                file: 'routes/category/del.jsx',
+                path: '/category/del/:id'
+              }
+            ]
+          },
+          {
+            file: 'routes/todos/route.jsx',
+            path: '/todos',
+            children: [
+              {
+                file: 'routes/todos/index.jsx',
+                index: true
+              }
+            ]
           }
         ]
       }

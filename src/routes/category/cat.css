@@ -1,0 +1,72 @@
+.category {
+  max-width: 79ch;
+  margin: 0 auto;
+  display: grid;
+  gap: 1em;
+  grid-template-columns: 3fr 1fr;
+  grid-template-areas:
+  'a a'
+  'b c'
+  'd d'
+}
+
+.category_a {
+  grid-area: a;
+}
+
+.category_b {
+  grid-area: b;
+}
+
+.category_c {
+  grid-area: c;
+  justify-self: center;
+  align-self: center;
+  background-color: white;
+  padding: 1em;
+}
+
+.category_d {
+  grid-area: d;
+}
+
+.category_d > tbody > tr > td[data-title='color'] {
+  text-align: center;
+  background:lime;
+}
+
+.category_d > tbody > tr > td[data-title='color'] > span {
+  background-color: white;
+  color: black;
+}
+
+.category_d > tbody > tr > td:nth-last-child(-n+3) {
+  text-align: center;
+  border-left: none;
+}
+
+.category_d > tbody > tr > td:nth-last-child(-n+2) a {
+  font-weight: normal;
+  font-size: 1.2em;
+  width: 100%;
+}
+
+.category_d > tbody > tr > td:nth-last-child(-n+2) a[title='edit']{
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-decoration-color: blue;
+}
+
+.category_d > tbody > tr > td:nth-last-child(-n+2) a[title='delete']{
+  color: red;
+}
+
+@media (prefers-color-scheme:dark) {
+  .category_c {
+    background-color: black;
+  }
+  .category_d > tbody > tr > td[data-title='color'] > span {
+    background-color: black;
+    color: white;
+  }
+}

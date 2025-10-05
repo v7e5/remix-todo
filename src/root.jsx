@@ -92,7 +92,6 @@ const shouldRevalidate = ({formAction, actionStatus}) =>
 export {
   loader,
   Layout,
-  shouldRevalidate,
   ErrorBoundary,
   Z as default
 }

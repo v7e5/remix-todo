@@ -21,7 +21,7 @@ const Z = memo(() => {
       <div data-tag='Authenticated routes'>
         <nav>
           <Link to='/todos'>todos</Link>
-          <Link to='/categories'>categories</Link>
+          <Link to='/category'>categories</Link>
           <Link to='/users'>users</Link>
           <Link to='/profile'>profile</Link>
         </nav>

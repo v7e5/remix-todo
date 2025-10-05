@@ -231,15 +231,42 @@ div[data-tag]::before {
   left: -11px;
   padding: 0 3px 0 3px;
 }
+
+pre {
+  background-color: #ffffff;
+  color: #000000;
+  padding: 3px;
+  max-height: 70vh;
+  overflow-y: scroll;
+  position: relative;
+}
+pre::before {
+  position: absolute;
+  top: 0;
+  right: 0;
+  padding: 3px;
+  background-color: var(--gray-10);
+  color: #000000;
+}
+
+pre[data-state='submitting'] {
+  background-color: var(--gold-10v);
+}
+
+pre[data-state='loading'] {
+  background-color: var(--green-10v);
+}
+
 table {
   border-collapse: collapse;
-  border: 1px solid buttonborder;
+  border: 1px dotted buttonborder;
+  background-color: var(--indigo-80v);
 }
 table>caption {
   text-align: left;
 }
 table>thead>tr>th {
-  background-color: var(--gold-80v);
+  background-color: var(--indigo-80v);
   color: #ffffff;
 }
 table th {
@@ -249,11 +276,11 @@ table th {
 table tr>:nth-child(n+2) {
   border-left: 1px dotted buttonborder;
 }
-table>tbody>tr>td {
-;
-}
 table>tbody>tr:nth-last-of-type(n+2) {
   border-bottom: 1px dotted buttonborder;
+}
+table>tbody>tr {
+  background-color: var(--gray-5);
 }
 table>tbody>tr:nth-of-type(2n+1) {
   background-color: var(--gray-10);
@@ -341,7 +368,70 @@ table>tbody>tr:nth-of-type(2n+1) {
     color: #ffffff;
   }
 
-  table>tbody>tr:nth-of-type(2n+1) {
+  fieldset {
+    background-color:black;
+    border-color: var(--gray-30);
+  }
+
+  fieldset>legend {
+    background-color:black;
+  }
+
+  fieldset>legend::before, fieldset>legend::after {
+    color: #ffffff;
+  }
+
+  fieldset[data-state=submitting], fieldset[data-state=loading] {
+    border-color: #ffffff;
+  }
+
+  fieldset[data-state=submitting]::before, fieldset[data-state=loading]::before {
+    background-color: rgba(14,79,92,0.5);
+  }
+
+  fieldset[data-error] {
+    border: 2px solid red;
+  }
+  fieldset[data-error]>legend, fieldset[data-error]>legend::before, fieldset[data-error]>legend::after {
+    color: red;
+  }
+  fieldset[data-error]::before {
+    color: red;
+  }
+  fieldset[data-error]>label[data-field-error]::after {
+    color: red;
+  }
+  fieldset[data-error]>label[data-field-error]>input {
+    border: 2px solid red;
+  }
+
+  pre {
+    background-color: var(--gray-80);
+    color: var(--mint-cool-10v);
+  }
+  pre::before {
+    background-color: var(--gray-20);
+    color: #000000;
+  }
+
+  pre[data-state='submitting'] {
+    background-color: rgba(92,72,9,0.5);
+  }
+
+  pre[data-state='loading'] {
+    background-color: rgba(14,79,92,0.5);
+  }
+
+  button {
+    background-color: var(--mint-cool-80v);
+    color: white;
+  }
+
+  table>tbody>tr {
     background-color: var(--gray-90);
   }
+  table>tbody>tr:nth-of-type(2n+1) {
+    background-color: var(--gray-80);
+  }
+
 }

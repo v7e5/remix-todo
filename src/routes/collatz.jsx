@@ -17,7 +17,11 @@ const Z = memo(() => {
   const nav = useNavigation()
 
   return (
-    <>
+    <div
+      style={{
+        maxWidth: 'max-content',
+        margin: '0 auto'
+      }}>
       <h1>collatz / hailstone / 3n + 1 sequence</h1>
 
       <section>
@@ -49,7 +53,7 @@ const Z = memo(() => {
           {JSON.stringify(actionData, null, 2)}
         </pre>
       </section>
-    </>
+    </div>
   )
 })
 
