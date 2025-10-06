@@ -92,6 +92,28 @@ const routes = [
                 path: '/user/del/:id'
               }
             ]
+          },
+          {
+            file: 'routes/todo/route.jsx',
+            path: '/todo',
+            children: [
+              {
+                file: 'routes/todo/index.jsx',
+                index: true
+              },
+              {
+                file: 'routes/todo/add.jsx',
+                path: '/todo/add'
+              },
+              {
+                file: 'routes/todo/edit.jsx',
+                path: '/todo/edit/:id'
+              },
+              {
+                file: 'routes/todo/del.jsx',
+                path: '/todo/del/:id'
+              }
+            ]
           }
         ]
       }

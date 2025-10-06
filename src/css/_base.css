@@ -24,6 +24,11 @@ body {
 input, button, textarea, select {
   font: inherit;
 }
+
+button:not([disabled]) {
+  cursor: pointer;
+}
+
 ol, ul {
   list-style-position: inside;
 }
@@ -45,6 +50,7 @@ body>header>a, body>header label {
   color: #000000;
   text-decoration: none;
   padding: 0 0.5em 0 0.5em;
+  cursor: pointer;
 }
 body>header>a:first-child {
   background-color: var(--gold-20v);
@@ -259,8 +265,7 @@ pre[data-state='loading'] {
 
 table {
   border-collapse: collapse;
-  border: 1px dotted buttonborder;
-  background-color: var(--indigo-80v);
+  background-color: white;
 }
 table>caption {
   text-align: left;
@@ -273,12 +278,15 @@ table th {
   text-align: left;
   font-weight: 400;
 }
-table tr>:nth-child(n+2) {
-  border-left: 1px dotted buttonborder;
+
+table thead tr > th:nth-child(n+2) {
+  border-left: 1px solid white;
 }
-table>tbody>tr:nth-last-of-type(n+2) {
-  border-bottom: 1px dotted buttonborder;
+
+table tbody td {
+  border: 1px dotted var(--indigo-80v);
 }
+
 table>tbody>tr {
   background-color: var(--gray-5);
 }
@@ -306,7 +314,6 @@ table>tbody>tr:nth-of-type(2n+1) {
   table>tbody>tr {
     display: block;
     position: relative;
-    border-top: 1px dotted buttonborder;
   }
   table>tbody>tr+tr {
     margin-top: .5rem;
@@ -330,7 +337,6 @@ table>tbody>tr:nth-of-type(2n+1) {
     display: flex;
     width: 100%;
     z-index: 9998;
-    padding-left: .5rem;
     position: relative;
   }
   table>tbody>tr>*::before {
@@ -338,11 +344,19 @@ table>tbody>tr:nth-of-type(2n+1) {
     flex: none;
     max-width: 7.5rem;
     width: 50%;
-    text-align: left;
     font-weight: 400;
+    background-color: var(--indigo-80v);
+    color: white;
+    text-align: center;
   }
   table>tbody>tr>td {
-    border-top: 1px dotted buttonborder;
+    border-left: none;
+  }
+  table>tbody tr td:nth-child(1) {
+    border-top: none;
+  }
+  table>tbody tr td:nth-last-child(1) {
+    border-bottom: none;
   }
 
 }
@@ -434,4 +448,7 @@ table>tbody>tr:nth-of-type(2n+1) {
     background-color: var(--gray-80);
   }
 
+  table tbody td {
+    border: 1px dotted var(--indigo-10v);
+  }
 }
