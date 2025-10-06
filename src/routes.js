@@ -76,12 +76,20 @@ const routes = [
             ]
           },
           {
-            file: 'routes/todos/route.jsx',
-            path: '/todos',
+            file: 'routes/user/route.jsx',
+            path: '/user',
             children: [
               {
-                file: 'routes/todos/index.jsx',
+                file: 'routes/user/index.jsx',
                 index: true
+              },
+              {
+                file: 'routes/user/add.jsx',
+                path: '/user/add'
+              },
+              {
+                file: 'routes/user/del.jsx',
+                path: '/user/del/:id'
               }
             ]
           }

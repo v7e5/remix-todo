@@ -1,0 +1,49 @@
+.user {
+  max-width: 79ch;
+  margin: 0 auto;
+  display: grid;
+  gap: 1em;
+  grid-template-columns: 3fr 1fr;
+  grid-template-areas:
+  'a a'
+  'b c'
+  'd d'
+}
+
+.user_a {
+  grid-area: a;
+}
+
+.user_b {
+  grid-area: b;
+}
+
+.user_c {
+  grid-area: c;
+  justify-self: center;
+  align-self: center;
+  background-color: white;
+  padding: 1em;
+}
+
+.user_d {
+  grid-area: d;
+}
+
+.user_d th, .user_d td {
+  text-align: center;
+}
+
+.user_d a[title='delete']{
+  color: red;
+}
+
+@media (prefers-color-scheme:dark) {
+  .user_c {
+    background-color: black;
+  }
+  .user_d > tbody > tr > td[data-title='color'] > span {
+    background-color: black;
+    color: white;
+  }
+}

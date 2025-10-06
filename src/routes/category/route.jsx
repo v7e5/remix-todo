@@ -87,7 +87,7 @@ const Z = memo(() => {
             <label style={{width: '100%'}}>
               <input
                 name='name'
-                type='type'
+                type='text'
                 autoComplete='off'
                 style={{width: '100%'}}
               />

@@ -4,7 +4,7 @@ import {fdo} from '~/util'
 import {post} from '~/util/util.server'
 
 const action = async ({request}) =>
-  post(request, 'hailstone', fdo(await request.formData()))
+  post(request, 'user/resetpass', fdo(await request.formData()))
 
 const state = {
   idle: true,
@@ -40,13 +40,6 @@ const Z = memo(() => {
           style={{'--c': 0}}
           method='POST'
           action='.'>
-          <input
-            type='hidden'
-            name='_ty'
-            value={JSON.stringify({
-              n: 'd'
-            })}
-          />
           <fieldset data-state={nav.state} data-error={actionData?.error}>
             <legend>Reset password</legend>
             <label>
