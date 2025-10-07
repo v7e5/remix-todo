@@ -1,5 +1,5 @@
 import {memo} from 'react'
-import {Form, Link, useMatches} from 'react-router'
+import {Form, Link, useLocation, useMatches} from 'react-router'
 
 const o = {
   id: 2,
@@ -21,35 +21,39 @@ const Z = memo(() => {
     cursor_init,
     cursor_prev,
     cursor_next
-  } = useMatches().at(-2).data
+  } = useMatches().at(-2).data.todo
+
+  const loc = useLocation()
+
+  const usp = new URLSearchParams(loc.search)
+  usp.delete('cursor_init')
+  usp.delete('cursor_prev')
+  usp.delete('cursor_next')
+
+  usp.set('cursor_init', cursor_init)
+
+  const u = loc.pathname + '?' + usp.toString()
 
   return (
     <table className='todocnt_d'>
       <caption>
-        <Form method='GET'>
-          <input
-            type='hidden'
-            name='cursor_init'
-            value={cursor_init ?? ''}
-          />
-          <button type='submit' name='cursor_next' value={''}>
-            ^&nbsp;start
-          </button>
-          <button
-            type='submit'
-            name='cursor_prev'
-            disabled={cursor_prev === null}
-            value={cursor_prev ?? ''}>
-            &lt;&nbsp;prev
-          </button>
-          <button
-            type='submit'
-            name='cursor_next'
-            disabled={cursor_next === null}
-            value={cursor_next}>
-            next&nbsp;&gt;
-          </button>
-        </Form>
+        <div>
+          {cursor_init !== null ? (
+            <Link to={u}>^&nbsp;start</Link>
+          ) : (
+            <span>^&nbsp;start</span>
+          )}
+          {cursor_prev !== null ? (
+            <Link to={u + '&cursor_prev=' + cursor_prev}>&lt;&nbsp;prev</Link>
+          ) : (
+            <span>&lt;&nbsp;prev</span>
+          )}
+          {cursor_next !== null ? (
+            <Link to={u + '&cursor_next=' + cursor_next}>next&nbsp;&gt;</Link>
+          ) : (
+            <span>next&nbsp;&gt;</span>
+          )}
+        </div>
       </caption>
       <thead>
         <tr>
@@ -68,14 +72,15 @@ const Z = memo(() => {
           <tr key={e.id}>
             <td data-title='todo' className='todo'>
               <div>
-                {e.id % 2 === 1 && <span className='dunstat'>DONE</span>}
-                <p>{e.id % 2 === 1 ? e.task.repeat(3) : e.task}</p>
+                {e.done === 1 && <span className='dunstat'>DONE</span>}
+                <p>{e.task}</p>
                 <div className='todo-cats'>
-                  {JSON.parse(e.categories).map(e => (
-                    <span style={{borderColor: '#' + e.color}} key={e.id}>
-                      {e.name}
-                    </span>
-                  ))}
+                  {e.categories !== null &&
+                    JSON.parse(e.categories).map(e => (
+                      <span style={{borderColor: '#' + e.color}} key={e.id}>
+                        {e.name}
+                      </span>
+                    ))}
                 </div>
               </div>
             </td>

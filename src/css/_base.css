@@ -25,6 +25,12 @@ input, button, textarea, select {
   font: inherit;
 }
 
+input[type=checkbox],input[type=radio] {
+  transform: scale(1.5);
+}
+button {
+  padding: 0 0.5em 0 0.5em;
+}
 button:not([disabled]) {
   cursor: pointer;
 }
@@ -176,22 +182,31 @@ fieldset[data-error]::before {
   padding: 0.5rem;
   color: red;
 }
-fieldset[data-error]>label[data-field-error]::after {
+fieldset[data-error] label[data-field-error]::after {
   content: attr(data-field-error);
   white-space: pre-wrap;
   color: red;
 }
-fieldset[data-error]>label[data-field-error]>input {
+fieldset[data-error] label[data-field-error]>input {
   border: 2px solid red;
 }
-fieldset>label {
+fieldset label {
   display: flex;
   flex-flow: column nowrap;
 }
-fieldset>label:has(input[type=checkbox]), fieldset>label:has(input[type=radio]), fieldset>label:has(input[type=color]), fieldset>label:has(input[type=file]), fieldset>label:has(input[type=date]), fieldset>label:has(input[type=datetime-local]), fieldset>label:has(input[type=time]), fieldset>label:has(input[type=week]), fieldset>label:has(input[type=month]) {
+fieldset label:has(input[type=checkbox]),
+fieldset label:has(input[type=radio]),
+fieldset label:has(input[type=color]),
+fieldset label:has(input[type=file]),
+fieldset label:has(input[type=date]),
+fieldset label:has(input[type=datetime-local]),
+fieldset label:has(input[type=time]),
+fieldset label:has(input[type=week]),
+fieldset label:has(input[type=month]) {
   flex-direction: row;
   gap: 1rem;
 }
+
 fieldset>div {
   display: flex;
   flex-flow: row nowrap;
@@ -412,10 +427,10 @@ table>tbody>tr:nth-of-type(2n+1) {
   fieldset[data-error]::before {
     color: red;
   }
-  fieldset[data-error]>label[data-field-error]::after {
+  fieldset[data-error] label[data-field-error]::after {
     color: red;
   }
-  fieldset[data-error]>label[data-field-error]>input {
+  fieldset[data-error] label[data-field-error]>input {
     border: 2px solid red;
   }
 
