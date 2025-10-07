@@ -44,7 +44,7 @@
 }
 
 .todocnt_c .todo-filter-a > label:nth-child(-n+2) {
-  background: var(--cyan-5v);
+  background-color: var(--cyan-5v);
   padding-left: 7px;
 }
 
@@ -61,12 +61,12 @@
   width: 100%;
 }
 
-.todocnt_c .todo-filter-b {
+.todo-filter-b {
   grid-area: b;
   flex-direction: column!important;
   gap: 0px!important;
 }
-.todocnt_c .todo-filter-b > div {
+.todo-filter-b > div {
   display: flex;
   flex-flow: row wrap;
   justify-content: space-between;
@@ -78,13 +78,22 @@
   overflow-y: scroll;
 }
 
-.todocnt_c .todo-filter-b > div > label {
+.todo-filter-b > div > label {
   padding: 2px 3px 5px 7px;
 }
 
-.todocnt_c .todo-filter-b > div > label > span {
+.todo-filter-b > div > label > span {
   background-color: white;
 }
+
+.todo-filter-b.col > div {
+  height: 200px;
+  flex-flow: column wrap;
+  justify-content: start;
+}
+
+.todo-filter-b.col > div > * {
+ }
 
 .todocnt_c .todo-filter-c {
   grid-area: c;
@@ -267,4 +276,35 @@
   .todocnt_d .todo-due > a[title='delete'] {
     color: var(--red-30v);
   }
+
+  .todocnt_c .todo-filter-a > label:nth-child(-n+2) {
+    background-color: var(--cyan-70v);
+    color: white;
+  }
+
+  .todo-filter-b > div {
+    background-color: var(--gray-90);
+  }
+
+  .todo-filter-b > div > label > span {
+    background-color: black;
+    color: cyan;
+  }
+
+  .todocnt_d .todo-due > div {
+    background-color: var(--cyan-70v);
+    color: white;
+  }
+  .todocnt_d .todo-due > a[title='edit'] {
+    border: 2px dotted var(--indigo-50v);
+    background-color: var(--indigo-50v);
+    color: #ffffff;
+  }
+
+  .todocnt_d .todo-due  > a[title='delete'] {
+    border: 2px dotted var(--red-warm-20v);
+    background-color: var(--red-warm-20v);
+    color: #ff0000;
+  }
+
 }

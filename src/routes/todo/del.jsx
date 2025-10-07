@@ -1,4 +1,4 @@
-import {memo, useCallback, useState} from 'react'
+import {memo} from 'react'
 import {
   Form,
   Link,
@@ -19,21 +19,13 @@ const state = {
 }
 
 const Z = memo(() => {
-  const data = useLoaderData()[0]
+  const data = useLoaderData().data[0]
   const actionData = useActionData()
   const nav = useNavigation()
 
-  const [color, setColor] = useState('#' + data.color)
-
-  const changeColor = useCallback(ev => {
-    setColor(
-      () => (!ev.target.value.startsWith('#') ? '#' : '') + ev.target.value
-    )
-  }, [])
-
   return (
     <Form
-      className='todo_d'
+      className='todocnt_d'
       disabled={state[nav.state]}
       style={{'--c': 0}}
       method='POST'
@@ -50,19 +42,11 @@ const Z = memo(() => {
       <input type='hidden' name='id' value={data.id} />
 
       <fieldset data-state={nav.state} data-error={actionData?.error}>
-        <legend>Delete todo</legend>
+        <legend>Delete TODO?</legend>
 
-        <div>
-          Delete{' '}
-          <strong
-            style={{
-              border: '7px solid #' + data.color,
-              borderRadius: '7px'
-            }}>
-            {data.name}
-          </strong>
-          ?
-        </div>
+        <pre style={{whiteSpace: 'pre-wrap', maxHeight: '20vh'}}>
+          {data.task}
+        </pre>
 
         <div>
           <Link to='../'>back</Link>

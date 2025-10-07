@@ -1,5 +1,11 @@
-import {memo, useCallback, useState} from 'react'
-import {Form, Link, useActionData, useNavigation} from 'react-router'
+import {memo} from 'react'
+import {
+  Form,
+  Link,
+  useActionData,
+  useMatches,
+  useNavigation
+} from 'react-router'
 
 const state = {
   idle: true,
@@ -8,20 +14,14 @@ const state = {
 }
 
 const Z = memo(() => {
+  const {category} = useMatches().at(-2).data
+
   const actionData = useActionData()
   const nav = useNavigation()
 
-  const [color, setColor] = useState('#00ff00')
-
-  const changeColor = useCallback(ev => {
-    setColor(
-      () => (!ev.target.value.startsWith('#') ? '#' : '') + ev.target.value
-    )
-  }, [])
-
   return (
     <Form
-      className='todo_d'
+      className='todocnt_d'
       disabled={state[nav.state]}
       style={{'--c': 0}}
       method='POST'
@@ -29,26 +29,30 @@ const Z = memo(() => {
       <input type='hidden' name='_action' value='add' />
 
       <fieldset data-state={nav.state} data-error={actionData?.error}>
-        <legend>Add new todo</legend>
+        <legend>Add TODO</legend>
         <label>
-          name
-          <input name='name' type='text' autoComplete='off' />
+          Todo
+          <textarea name='task' />
         </label>
-
         <label>
-          color hex
-          <input type='color' value={color} onChange={changeColor} />
-          <input
-            name='color'
-            type='text'
-            value={color}
-            onChange={changeColor}
-            maxLength={7}
-          />
+          due date
+          <input name='due' type='datetime-local' autoComplete='off' />
+        </label>
+        <label className='todo-filter-b col'>
+          categories
+          <div>
+            {category.map(e => (
+              <label key={e.id} style={{backgroundColor: '#' + e.color}}>
+                <span>{e.name}</span>
+                <input name='categories' defaultValue={e.id} type='checkbox' />
+              </label>
+            ))}
+          </div>
         </label>
 
         <div>
           <Link to='../'>back</Link>
+          <button type='reset'>reset</button>
           <button type='submit'>add</button>
         </div>
       </fieldset>

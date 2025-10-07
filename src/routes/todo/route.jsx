@@ -4,6 +4,39 @@ import {Form, Link, Outlet, useLoaderData, useNavigation} from 'react-router'
 import {fdo} from '~/util'
 import {post} from '~/util/util.server'
 
+const action = async ({request}) => {
+  const fd = await request.formData()
+
+  const _action = fd.get('_action')
+  fd.delete('_action')
+
+  const o = fdo(fd)
+
+  if (o['due'] !== undefined) {
+    o['due'] = Math.floor(new Date(o['due']).getTime() / 1000)
+  }
+
+  if (o['categories'] === undefined) {
+    o['categories'] = []
+  } else if (!Array.isArray(o['categories'])) {
+    o['categories'] = [o['categories']]
+  }
+
+  switch (_action) {
+    case 'add': {
+      return post(request, 'todo/create', o)
+    }
+    case 'edit': {
+      return post(request, 'todo/update', o)
+    }
+    case 'del': {
+      return post(request, 'todo/delete', o)
+    }
+  }
+
+  return null
+}
+
 const loader = async ({request}) => {
   const o = fdo(new URL(request.url).searchParams)
 
@@ -138,6 +171,7 @@ const Z = memo(() => {
 })
 
 export {
+  action,
   loader,
   Z as default
 }
