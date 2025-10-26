@@ -6,7 +6,7 @@ API](https://github.com/v7e5/bareapi_asp_core) backend.
 
 <video autoplay muted controls loop
   style='max-width: 100%; object-fit: contain;'
-  src=''>
+  src='https://github.com/user-attachments/assets/52da2fd8-4e33-4614-882f-8affadbb4755'>
 </video>
 
 ## Features
