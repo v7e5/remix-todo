@@ -4,8 +4,10 @@ Example implementation of the Backend-for-Frontend (BFF) pattern with a Remix
 Todo app serving as the frontend complement to my [ASP.NET Todo
 API](https://github.com/v7e5/bareapi_asp_core) backend.
 
-<video style='max-width: 100%; object-fit: contain;'
-src='screencast.mp4' autoplay muted controls loop></video>
+<video autoplay muted controls loop
+  style='max-width: 100%; object-fit: contain;'
+  src=''>
+</video>
 
 ## Features
 - Based on the latest stable React Router (^7.9.4) 
